@@ -1,67 +1,113 @@
 # StrafeLab.jl
-<p align="center">
-  <img src="https://img.shields.io/badge/Julia-9558B2?style=for-the-badge&logo=julia&logoColor=white" alt="Julia">
-  <img src="https://img.shields.io/badge/Flux.jl-389826?style=for-the-badge" alt="Flux.jl">
-  <img src="https://img.shields.io/badge/Reinforcement_Learning-4063D8?style=for-the-badge" alt="Reinforcement Learning">
-  <img src="https://img.shields.io/badge/Status-Experimental-CB3C33?style=for-the-badge" alt="Experimental">
-</p>
-<p align="center">
-  <img
-    src="https://cdn.momentum-mod.org/img/8a99fcb6-6657-4aae-8a51-f4a94e8cacc1-large.jpg"
-    width="650"
-    alt="Momentum Mod - bhop_pop"
-  >
-</p>
 
-### Learning source engine movement
+![Julia](https://img.shields.io/badge/Julia-9558B2?style=for-the-badge&logo=julia&logoColor=white)
+![CUDA.jl](https://img.shields.io/badge/CUDA.jl-76B900?style=for-the-badge)
+![Reinforcement Learning](https://img.shields.io/badge/Reinforcement_Learning-4063D8?style=for-the-badge)
+![Experimental](https://img.shields.io/badge/Status-Experimental-CB3C33?style=for-the-badge)
 
-*An experiment in reinforcement learning, and high-skill movement.*
+![Momentum Mod - bhop_pop](https://cdn.momentum-mod.org/img/8a99fcb6-6657-4aae-8a51-f4a94e8cacc1-large.jpg)
 
-**Starting with bunny hopping in Momentum Mod. Later, generalize on all styles.**
+### Learning Source engine movement
+
+*An experiment in reinforcement learning and high-skill movement.*
 
 ---
 
 ## The idea
 
-Bunnyhopping looks simple until you try to do it well. 
-Speed depends on precisely timed inputs, air acceleration, camera movement, and a constant stream of tiny corrections. Players learn those interactions through practice, often without consciously calculating them.
-It is technically a glitch in the source engine, but we learned to love it and its a popular technique in the speed running community.
+Bunnyhopping looks simple until you try to do it well. Speed depends on precisely timed inputs, air acceleration, camera movement, and a constant stream of tiny corrections. Players learn these interactions through practice, often without consciously calculating them.
 
 **Can an agent learn to do the same?**
 
-StrafeLab is a Julia-first research playground for training neural agents to acquire movement skills in physics-based first-person games.
+StrafeLab is a Julia-first research playground for training neural agents to acquire, generalize, and optimize movement skills in physics-based first-person games.
 
-The goal isn't to replay a recorded route or hard-code an optimal strafe sequence - thats cheating! We wish to investigate whether a policy can learn useful control strategies from experience
-and adapt those strategies to unfamiliar maps, movement styles, and eventually different physics engines.
+Rather than hard-coding optimal strafe sequences or replaying human runs, the goal is to investigate whether an agent can develop useful control strategies through experience.
 
-The first target is **Momentum Mod**, beginning with basic air strafing and bunny hopping. We hope to get at least 1 finished run on **bhop_eazy_v2**
+The project currently focuses on Source engine bunnyhopping, using accelerated physics simulation for training and eventually Momentum Mod for real-game evaluation.
+
+## Training
+
+Training is divided into three broad research objectives:
+
+### 1. Movement
+
+Learn the fundamentals of movement physics:
+
+- Ground acceleration and prestrafing
+- Air strafing and directional control
+- Momentum preservation
+- Jump timing and autohopping
+- Landing control and braking
+
+Movement should eventually become a transferable skill rather than something the agent needs to relearn on every map.
+
+### 2. Navigation
+
+Learn to apply movement skills to unfamiliar environments. This includes identifying reachable platforms, navigating obstacles, skipping unnecessary landings, and connecting individual jumps into reliable full-course runs.
+
+### 3. Speedrunning
+
+Once the agent can reliably complete a map, investigate how far its performance can be optimized through improved racing lines, momentum management, alternative routes, and more efficient strafing.
+
+The long-term goal is to challenge competitive human times.
+
+## Current progress
+
+The experimental agent has learned to complete multiple bunnyhop maps, including bhop_cks_easy and bhop_ambience.
+
+Preliminary results include:
+
+- Emergent strafing strategies without human demonstrations in the curriculum-based training experiments.
+- Transfer of pretrained movement knowledge between maps.
+- Horizontal speeds exceeding 1,200 units per second.
+- Independent discovery of platform skips.
+- Full-course completion and subsequent time optimization.
+
+Current results are obtained in simulation and have not yet been validated against the live Momentum Mod client.
+
+## Implementation
+
+- Julia-based reinforcement learning
+- CUDA-accelerated neural network training
+- Discrete soft actor-critic with a REDQ-style critic ensemble
+- Up to 256 parallel training environments
+- Physics simulation at 100 Hz
+- Goal-conditioned policies
+- Mastery-based curriculum learning
+- Physics-derived auxiliary air acceleration objectives
+- Experience replay and successful trajectory retention
+- Geometry-aware platform reachability
+- Trajectory recording and analysis
+
+The simulation backend builds upon the open-source
+[cs-movement](https://github.com/unsurf/cs-movement) project.
+
+## Simulation to Momentum Mod
+
+Training directly in Momentum Mod is computationally expensive and limits the rate at which experience can be collected.
+
+Instead, StrafeLab uses a physics simulator to accelerate experimentation and collect experience across parallel environments.
+
+The eventual goal is to deploy trained policies in the actual game, investigate discrepancies between simulated and real movement, and evaluate how well learned skills transfer.
 
 ## Aspirations :)
 
 | Movement | Questions worth investigating |
-|---|---|
-| **Bunnyhopping / air strafing** | Can an agent learn to gain and preserve speed using mouse and keyboard input? How does the agent operate on unseen maps? |
-| **Normal, HSW, and sideways strafing** | Can different movement strategies emerge, and can a policy learn when each is useful? |
-| **Surf** | Can a trained controller adapt to ramp-based movement and route planning? |
-| **DeFRaG / CPMA** | What transfers between related but distinct Quake-family movement physics? |
-| **Rocket jumping** | Can the agent coordinate aiming, firing, and movement to learn weapon-assisted jumps? |
+| --- | --- |
+| Bunnyhopping / air strafing | Can an agent learn movement skills that generalize across unfamiliar maps? |
+| Normal, HSW, and sideways | Can different movement strategies emerge naturally? |
+| Speedrunning | Can a learned policy outperform experienced human players? |
+| Surf | Can a trained controller adapt to ramp-based movement? |
+| DeFRaG / CPMA | What transfers between related Quake-family movement physics? |
+| Rocket jumping | Can an agent coordinate aiming, firing, and movement to learn weapon-assisted jumps? |
 
-These are research directions, not implemented features. Sharing a genre or movement vocabulary doesn't guarantee that a policy will transfer between environments.
+These are research directions, not a list of completed features.
 
-## How I want to approach it
+## Project status
 
-The initial design is intentionally close to what a player sees and does.
-
-- **Observe:** Use on-screen information rather than game state (momentum mod is closed source, so we will need all the visual data supplied by the HUD. Luckily they give us alot and we can program our own hud elements!).
-- **Act:** Produce real time inputs, and react to observations.
-- **Learn:** Start with reinforcement learning, with room to investigate demonstrations, curricula, and different policy architectures.
-- **Measure:** Track speed, consistency, map completion, and performance on environments the agent hasn't trained on.
-- **Compare:** Test whether skills learned on one map or movement discipline help on another.
-
-The specific observation format, reward design, algorithms, and evaluation protocol are still open questions. Part of the project is finding out what actually works.
-We probably will train on runs already on the leaderboards before letting our agent waffle for a few hours. Although it moght be interesting to watch why style emerges if we do not let it observe any human behavior.
-
+StrafeLab is experimental and under active development. The training architecture, observation space, reward functions, and transfer-learning methodology continue to evolve.
 
 ---
 
-**Special thanks to the julia clan and momentum mod devs :).**
+**Special thanks to the Julia clan, the cs-movement contributors,
+and the Momentum Mod devs :).**

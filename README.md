@@ -16,6 +16,12 @@
 
 *An experiment in reinforcement learning and high-skill movement.*
 
+So far its fun to see what styles the agent discovers, I've yet to see it converge on a style that looks human but that why this is fun.
+Originally, I wanted it to bhop in normal autohop, but in a simulation with decompiled .bsp map files it does not need to see, so it develops cool styles like a half-beat q3 thingie on cks_easy.
+
+So far, navigation and making decent time is the most difficult part of this. It learned how to finish the map and air-strafe fairly quickly, within 1 million iterations.
+Its not even close to top100 time on any map.
+
 ---
 
 ## The idea

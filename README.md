@@ -4,11 +4,11 @@
 ![CUDA.jl](https://img.shields.io/badge/CUDA.jl-76B900?style=for-the-badge)
 ![Reinforcement Learning](https://img.shields.io/badge/Reinforcement_Learning-4063D8?style=for-the-badge)
 ![Experimental](https://img.shields.io/badge/Status-Experimental-CB3C33?style=for-the-badge)
-### bhop_ambience (22.91s)
+### bhop_ambience backwards style (22.91s)
 
 ![Ambience Run](./StrafeLab_bhop_ambience_22.91s_comp.gif)
 
-### bhop_cks_easy (57.94s)
+### bhop_cks_easy model invented half-beat (57.94s)
 
 ![CKS Easy Run](./StrafeLab_bhop_cks_easy_57.94s_comp.gif)
 

@@ -30,15 +30,12 @@ Bunnyhopping looks simple until you try to do it well. Speed depends on precisel
 
 **Can an agent learn to do the same?**
 
-StrafeLab is a Julia-first research playground for training neural agents to acquire, generalize, and optimize movement skills in physics-based first-person games.
-
-Rather than hard-coding optimal strafe sequences or replaying human runs, the goal is to investigate whether an agent can develop useful control strategies through experience.
-
-The project currently focuses on Source engine bunnyhopping, using accelerated physics simulation for training and eventually Momentum Mod for real-game evaluation.
+Source code is to be added, since it remains a pile of unorganized experiments, but it did learn to air strafe, circle jump, pre-strafe, and bunny hop.
+Getting it to optimize the run and learn a good racing line is *damn* hard. I'm hoping it can discover one without my intervention, which may or may not be possible.
 
 ## Training
 
-Training is divided into three broad research objectives:
+Training is done in a simulator right now and is divided into three broad research objectives:
 
 ### 1. Movement
 
@@ -50,7 +47,7 @@ Learn the fundamentals of movement physics:
 - Jump timing and autohopping
 - Landing control and braking
 
-Movement should eventually become a transferable skill rather than something the agent needs to relearn on every map.
+Movement should eventually become a transferable skill rather than something the agent needs to relearn on every map. Interestingly, the model pretrained on 1 map adopted another movement style for another. hmmmmm...
 
 ### 2. Navigation
 
@@ -64,7 +61,7 @@ The long-term goal is to challenge competitive human times.
 
 ## Current progress
 
-The experimental agent has learned to complete multiple bunnyhop maps, including bhop_cks_easy and bhop_ambience.
+The experimental agent has learned to complete two bunnyhop maps: bhop_cks_easy and bhop_ambience.
 
 Preliminary results include:
 
